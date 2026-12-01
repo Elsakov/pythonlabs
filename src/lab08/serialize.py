@@ -1,4 +1,4 @@
-"""Сериализация и десериализация списка записей Student в/из JSON."""
+
 import json
 from typing import List
 from .models import student_to_dict, student_from_dict

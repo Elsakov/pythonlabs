@@ -1,11 +1,10 @@
-"""Демонстрация работы лабораторной №8."""
+
 import sys
 import os
 from datetime import date
 from src.lab08.models import make_student, validate_student, student_age, format_student
 from src.lab08.serialize import students_to_json, students_from_json
 
-# Включаем поддержку русского языка в Windows
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding='utf-8')
 

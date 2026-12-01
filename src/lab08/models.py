@@ -1,4 +1,4 @@
-"""Модель данных Student: запись-словарь, валидация и функции."""
+
 from datetime import date
 from typing import Optional
 
@@ -6,7 +6,7 @@ STUDENT_FIELDS = ("fio", "birthdate", "group", "gpa")
 
 def _validate_fio(fio: str) -> None:
     if not isinstance(fio, str) or not fio.strip():
-        raise ValueError("fio must be a non-empty string")
+        raise ValueError("ФИО должно быть непустой строкой")
 
 def _validate_group(group: str) -> None:
     if not isinstance(group, str) or not group.strip():
