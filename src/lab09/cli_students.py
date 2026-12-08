@@ -3,7 +3,6 @@ import csv
 import sys
 from pathlib import Path
 
-# Все функции собраны здесь, чтобы не было ошибок импорта
 HEADER = ("fio", "birthdate", "group", "gpa")
 
 def ensure_storage(path: Path) -> None:
@@ -11,9 +10,9 @@ def ensure_storage(path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(",".join(HEADER) + "\n", encoding="utf-8")
 
-def load_students(path: Path) -> list[dict]:
+def load_students(path: Path) -> list[dict]: 
     ensure_storage(path)
-    with path.open("r", encoding="utf-8-sig", newline="") as f: # utf-8-sig спасает от ошибок Excel
+    with path.open("r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         students = []
         for row in reader:
@@ -62,8 +61,6 @@ def main():
     args = parser.parse_args()
     db_path = Path(args.db)
     students = load_students(db_path)
-
-    # --- ВЫВОД СПИСКА ---
     if args.command == "list":
         if not students:
             print("База данных пуста.")
@@ -75,7 +72,6 @@ def main():
         for s in students:
             print(f"{s['fio']} | {s['birthdate']} | {s['group']} | gpa={s['gpa']}")
 
-    # --- ПОИСК ---
     elif args.command == "find":
         found = [s for s in students if args.q.lower() in s["fio"].lower()]
         if not found:
@@ -83,20 +79,17 @@ def main():
         for s in found:
             print(f"{s['fio']} | {s['birthdate']} | {s['group']} | gpa={s['gpa']}")
 
-    # --- ДОБАВЛЕНИЕ ---
     elif args.command == "add":
         new_student = {"fio": args.fio, "birthdate": args.birthdate, "group": args.group, "gpa": args.gpa}
         students.append(new_student)
         save_students(db_path, students)
         print(f"Студент {args.fio} добавлен.")
 
-    # --- УДАЛЕНИЕ ---
     elif args.command == "remove":
         new_students = [s for s in students if s["fio"] != args.fio]
         save_students(db_path, new_students)
         print(f"Удалено записей: {len(students) - len(new_students)}")
 
-    # --- ОБНОВЛЕНИЕ ---
     elif args.command == "update":
         updated = False
         for s in students:
@@ -111,7 +104,6 @@ def main():
         else:
             print(f"Студент {args.fio} не найден.")
 
-    # --- СТАТИСТИКА ---
     elif args.command == "stats":
         if not students:
             print("Нет данных для статистики.")
@@ -121,6 +113,5 @@ def main():
         print(f"Средний балл: {sum(gpas)/len(gpas):.2f}")
         print(f"Максимальный балл: {max(gpas)}")
 
-# ВОТ ЭТА СТРОКА БЫЛА ПРОПУЩЕНА ИЛИ НЕ СРАБАТЫВАЛА РАНЬШЕ
 if __name__ == "__main__":
     main()
